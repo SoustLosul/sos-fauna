@@ -1,5 +1,8 @@
 # DER — Diagrama Entidade-Relacionamento
 
+Este DER corresponde exatamente ao banco criado por `database/schema.sql` (SQLite) e `database/schema_mysql.sql` (MySQL).
+A descrição de cada coluna está em [`tabelas.md`](tabelas.md).
+
 ```mermaid
 erDiagram
     USUARIO ||--o| CIDADAO : "e um"
@@ -8,7 +11,8 @@ erDiagram
     CIDADAO ||--o{ SOLICITACAO_RESGATE : realiza
     EQUIPE_RESGATE |o--o{ SOLICITACAO_RESGATE : atende
     ESPECIE |o--o{ SOLICITACAO_RESGATE : envolve
-    ESPECIE }o--o{ MATERIAL_EDUCATIVO : aborda
+    ESPECIE ||--o{ ESPECIE_MATERIAL : "tem"
+    MATERIAL_EDUCATIVO ||--o{ ESPECIE_MATERIAL : "e usado em"
     CIDADAO ||--o{ PEDIDO : faz
     PEDIDO ||--|{ ITEM_PEDIDO : contem
     PRODUTO ||--o{ ITEM_PEDIDO : "refere-se a"
@@ -16,13 +20,13 @@ erDiagram
     USUARIO {
         int id_usuario PK
         string nome
-        string email
+        string email UK "opcional; unico quando preenchido"
         string senha
         string telefone
         date data_cadastro
     }
     CIDADAO {
-        int id_usuario PK
+        int id_usuario PK, FK
         string rua
         string numero
         string bairro
@@ -30,8 +34,8 @@ erDiagram
         string cep
     }
     AGENTE_RESGATE {
-        int id_usuario PK
-        string matricula
+        int id_usuario PK, FK
+        string matricula UK
         string cargo
         int id_equipe FK
     }
@@ -67,11 +71,15 @@ erDiagram
         string conteudo
         string tipo_midia
     }
+    ESPECIE_MATERIAL {
+        int id_especie PK, FK
+        int id_material PK, FK
+    }
     PRODUTO {
         int id_produto PK
         string nome
         string descricao
-        float preco
+        decimal preco
         string categoria
     }
     PEDIDO {
@@ -82,9 +90,17 @@ erDiagram
         int id_cidadao FK
     }
     ITEM_PEDIDO {
-        int id_pedido PK
-        int id_produto PK
+        int id_pedido PK, FK
+        int id_produto PK, FK
         int quantidade
-        float preco_unitario
+        decimal preco_unitario
     }
 ```
+
+## O que mudou em relação à versão 1
+- **`ESPECIE_MATERIAL`** (nova): tabela de ligação que resolve a relação N:N entre espécie e material educativo.
+- **Email opcional e único** em `USUARIO`: agentes podem não ter email; dois agentes sem email não entram em conflito (guardam `NULL`).
+- **Herança** `Usuario → Cidadao / AgenteResgate`: as tabelas filhas usam o mesmo `id_usuario` como chave primária **e** estrangeira.
+- **Exclusão em cascata** apenas onde há composição/herança: apagar um `PEDIDO` apaga seus `ITEM_PEDIDO`; apagar um `USUARIO` apaga a linha de `CIDADAO`/`AGENTE_RESGATE`.
+- **`ON DELETE SET NULL`**: apagar uma equipe ou espécie não apaga agentes nem solicitações; só tira a referência.
+- **Sem exclusão** de cidadão com solicitações/pedidos e de produto em pedido (a chave estrangeira recusa → `RegistroEmUsoError`).

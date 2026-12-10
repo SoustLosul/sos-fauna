@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Início · SOS Fauna Urbana</title>
+  <link rel="stylesheet" href="../static/css/style.css">
+  <script src="../static/js/app.js" defer></script>
+
+</head>
+<body>
+  <a class="pular-para-conteudo" href="#conteudo">Pular para o conteúdo</a>
+  <header class="cabecalho">
+    <div class="cabecalho__interno">
+      <a class="marca" href="index.html">🐾 SOS Fauna Urbana</a>
+      <nav aria-label="Principal">
+        <ul class="menu">
+        <li><a href="index.html" aria-current="page">Início</a></li>
+        <li><a href="cidadaos.html">Cidadãos</a></li>
+        <li><a href="agentes.html">Agentes</a></li>
+        <li><a href="equipes.html">Equipes</a></li>
+        <li><a href="especies.html">Espécies</a></li>
+        <li><a href="produtos.html">Produtos</a></li>
+        <li><a href="solicitacoes.html">Solicitações</a></li>
+        <li><a href="pedidos.html">Pedidos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <h1>SOS Fauna Urbana</h1>
+    <p class="descricao-pagina">Um canal simples para pedir ajuda quando um animal silvestre ou ferido aparece em casa, no quintal ou na rua,
+      com orientação por espécie e produtos para agir com segurança.</p>
+    <p class="aviso-demo"><strong>Modo demonstração:</strong> as telas guardam os dados neste navegador. O back-end em Python
+      (com banco de dados relacional) funciona separado, e a integração entre os dois é opcional nesta etapa.</p>
+    <h2>O que você quer fazer?</h2>
+    <div class="grade-cartoes">
+      <a class="cartao-link" href="solicitacoes.html"><strong>Solicitar resgate</strong><span>Informe o animal e o local para a equipe atender.</span></a>
+      <a class="cartao-link" href="pedidos.html"><strong>Pedir equipamentos</strong><span>Luvas, redes e caixas para agir com segurança.</span></a>
+      <a class="cartao-link" href="especies.html"><strong>Espécies</strong><span>Nível de risco e orientações de captura.</span></a>
+      <a class="cartao-link" href="cidadaos.html"><strong>Cidadãos</strong><span>Quem pede resgate e compra produtos.</span></a>
+      <a class="cartao-link" href="agentes.html"><strong>Agentes de resgate</strong><span>Profissionais que atendem as ocorrências.</span></a>
+      <a class="cartao-link" href="equipes.html"><strong>Equipes</strong><span>Grupos de agentes e suas áreas de atuação.</span></a>
+      <a class="cartao-link" href="produtos.html"><strong>Produtos</strong><span>Catálogo de itens de remoção segura.</span></a>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    SOS Fauna Urbana · Projeto final · 2026
+    <button type="button" class="secundario pequeno" id="restaurar">Restaurar dados de exemplo</button>
+  </footer>
+
+  <dialog id="dialogo-confirmar" aria-labelledby="dialogo-pergunta">
+    <form method="dialog">
+      <p id="dialogo-pergunta" data-pergunta></p>
+      <div class="acoes">
+        <button type="submit" value="nao" class="secundario">Cancelar</button>
+        <button type="submit" value="sim">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

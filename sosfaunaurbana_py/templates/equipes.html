@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equipes de resgate · SOS Fauna Urbana</title>
+  <link rel="stylesheet" href="../static/css/style.css">
+  <script src="../static/js/app.js" defer></script>
+
+</head>
+<body>
+  <a class="pular-para-conteudo" href="#conteudo">Pular para o conteúdo</a>
+  <header class="cabecalho">
+    <div class="cabecalho__interno">
+      <a class="marca" href="index.html">🐾 SOS Fauna Urbana</a>
+      <nav aria-label="Principal">
+        <ul class="menu">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="cidadaos.html">Cidadãos</a></li>
+        <li><a href="agentes.html">Agentes</a></li>
+        <li><a href="equipes.html" aria-current="page">Equipes</a></li>
+        <li><a href="especies.html">Espécies</a></li>
+        <li><a href="produtos.html">Produtos</a></li>
+        <li><a href="solicitacoes.html">Solicitações</a></li>
+        <li><a href="pedidos.html">Pedidos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <h1>Equipes de resgate</h1>
+    <p class="descricao-pagina">Grupos de agentes responsáveis por atender as solicitações.</p>
+    <p class="aviso-demo"><strong>Modo demonstração:</strong> esta tela funciona sozinha, guardando os dados neste navegador.
+      A ligação com o back-end Python e o banco de dados é opcional nesta etapa.</p>
+    <div id="mensagem" class="mensagem" role="status" aria-live="polite"></div>
+
+    <section class="cartao" aria-labelledby="titulo-form">
+      <h2 id="titulo-form" data-novo="Novo cadastro de equipe" data-editar="Editar equipe">Novo cadastro de equipe</h2>
+      <form data-entidade="equipes" novalidate>
+        <div class="grade-campos">
+        <div class="campo">
+          <label for="nome_equipe">Nome da equipe <span class="obrigatorio" aria-hidden="true">*</span></label>
+          <input id="nome_equipe" name="nome_equipe" type="text" required maxlength="80" aria-describedby="erro-nome_equipe">
+          <span class="erro-campo" id="erro-nome_equipe" aria-live="polite"></span>
+        </div>
+        <div class="campo">
+          <label for="area_atuacao">Área de atuação</label>
+          <input id="area_atuacao" name="area_atuacao" type="text" maxlength="100" aria-describedby="erro-area_atuacao">
+          <span class="erro-campo" id="erro-area_atuacao" aria-live="polite"></span>
+        </div>
+        </div>
+        <p class="dica">Campos com <span class="obrigatorio" aria-hidden="true">*</span> são obrigatórios.</p>
+        <div class="acoes">
+          <button type="submit" data-salvar>Cadastrar</button>
+          <button type="button" class="secundario" data-cancelar hidden>Cancelar edição</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Equipes cadastrados</h2>
+      <div class="tabela-rolagem">
+        <table id="tabela">
+          <caption class="sr-only">Lista de equipes cadastrados</caption>
+          <thead>
+            <tr>
+            <th scope="col" data-campo="nome_equipe">Equipe</th>
+            <th scope="col" data-campo="area_atuacao">Área de atuação</th>
+              <th scope="col">Ações</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    SOS Fauna Urbana · Projeto final · 2026
+    <button type="button" class="secundario pequeno" id="restaurar">Restaurar dados de exemplo</button>
+  </footer>
+
+  <dialog id="dialogo-confirmar" aria-labelledby="dialogo-pergunta">
+    <form method="dialog">
+      <p id="dialogo-pergunta" data-pergunta></p>
+      <div class="acoes">
+        <button type="submit" value="nao" class="secundario">Cancelar</button>
+        <button type="submit" value="sim">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

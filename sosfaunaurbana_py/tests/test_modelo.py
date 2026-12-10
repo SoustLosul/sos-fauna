@@ -4,14 +4,14 @@ import unittest
 from contextlib import redirect_stdout
 from datetime import date
 
-from exceptions.erros import StatusInvalidoError, ValidacaoError
-from model.agente_resgate import AgenteResgate
-from model.cidadao import Cidadao
-from model.decoradores import ContarChamadas, cronometrar, registrar
-from model.equipe_resgate import EquipeResgate
-from model.pedido import Pedido
-from model.produto import Produto
-from model.usuario import Usuario
+from app.exceptions.erros import StatusInvalidoError, ValidacaoError
+from app.models.agente_resgate import AgenteResgate
+from app.models.cidadao import Cidadao
+from app.models.decoradores import ContarChamadas, cronometrar, registrar
+from app.models.equipe_resgate import EquipeResgate
+from app.models.pedido import Pedido
+from app.models.produto import Produto
+from app.models.usuario import Usuario
 
 
 def novo_cidadao(id_usuario: int = 1, nome: str = "Ana", email: str = "ana@x.com") -> Cidadao:
