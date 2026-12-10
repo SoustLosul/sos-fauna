@@ -1,6 +1,0 @@
-# O SOS Fauna Urbana (back-end) usa apenas a biblioteca padrao do Python 3.10 ou superior
-# (sqlite3 para o banco e unittest para os testes). Nao ha nada para instalar com pip.
-#
-# Opcional, so para os testes automatizados da interface web (sao pulados se faltar):
-#   pip install playwright
-#   playwright install chromium
